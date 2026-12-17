@@ -26,7 +26,7 @@ tapu_opts = sorted(df["tapu_durumu"].unique().tolist())
 
 if mode == "Mevcut İlandan Seç":
     labels = [
-        f"#{i + 1} | {r['imar_durumu']} | {r['m2']:,.0f} m² | {r['fiyat']:,.0f} TL"
+        f"{i + 1} | {r['imar_durumu']} | {r['m2']:,.0f} m² | {r['fiyat']:,.0f} TL"
         for i, r in df.iterrows()
     ]
     sel_idx = st.selectbox(

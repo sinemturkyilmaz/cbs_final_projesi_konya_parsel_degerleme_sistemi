@@ -62,20 +62,21 @@ sample_geojson = {
     ],
 }
 
-st.markdown("### 1. Veri Şablonunu İndir")
-t1, t2 = st.columns(2)
-t1.download_button(
-    "Örnek CSV Şablonunu İndir",
-    sample_df.to_csv(index=False).encode("utf-8-sig"),
-    "yeni_ilan_sablon.csv",
-    "text/csv",
-)
-t2.download_button(
-    "Örnek GeoJSON Şablonunu İndir",
-    json.dumps(sample_geojson, ensure_ascii=False, indent=2).encode("utf-8"),
-    "yeni_ilan_sablon.geojson",
-    "application/geo+json",
-)
+with st.expander("1. Veri Şablonunu İndir (CSV / GeoJSON)", expanded=False):
+    st.caption("Yeni ilan yüklerken aşağıdaki şablon sütunlarını kullanabilirsiniz.")
+    t1, t2 = st.columns(2)
+    t1.download_button(
+        "CSV Şablonunu İndir",
+        sample_df.to_csv(index=False).encode("utf-8-sig"),
+        "yeni_ilan_sablon.csv",
+        "text/csv",
+    )
+    t2.download_button(
+        "GeoJSON Şablonunu İndir",
+        json.dumps(sample_geojson, ensure_ascii=False, indent=2).encode("utf-8"),
+        "yeni_ilan_sablon.geojson",
+        "application/geo+json",
+    )
 
 st.divider()
 st.markdown("### 2. Yeni Veri Yükle ve Doğrula (CSV veya GeoJSON)")
