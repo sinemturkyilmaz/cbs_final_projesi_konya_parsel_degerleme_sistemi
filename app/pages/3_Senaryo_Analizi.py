@@ -109,16 +109,26 @@ with tab1:
             "Tahmini Değer (TL/m²)": [base_pred, scen_pred],
         }
     )
-    st.plotly_chart(
-        px.bar(
-            chart_df,
-            x="Durum",
-            y="Tahmini Değer (TL/m²)",
-            color="Durum",
-            text_auto=".0f",
-        ),
-        use_container_width=True,
+    chart_df = pd.DataFrame(
+        {
+            "Durum": ["Mevcut", "Senaryo"],
+            "Tahmini Değer (TL/m²)": [base_pred, scen_pred],
+        }
     )
+    fig = px.bar(
+        chart_df,
+        x="Durum",
+        y="Tahmini Değer (TL/m²)",
+        color="Durum",
+        text_auto=".0f",
+        color_discrete_map={"Mevcut": "#334155", "Senaryo": "#059669"},
+    )
+    fig.update_layout(
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        showlegend=False,
+    )
+    st.plotly_chart(fig, use_container_width=True)
 
 with tab2:
     c1, c2 = st.columns([1.5, 1])
