@@ -1,0 +1,1 @@
+Global Moran's I = 0.550, z = 21.94, p = 0.001 (k=8 KNN, log birim fiyat, 999 permütasyon)

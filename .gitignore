@@ -1,2 +1,4 @@
 data/raw/
 data/private/
+cache/
+__pycache__/
