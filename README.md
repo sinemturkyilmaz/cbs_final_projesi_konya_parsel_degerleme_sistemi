@@ -38,7 +38,10 @@ notebooks/
   03_moran_lisa.py      Global Moran's I ve LISA kümeleri
   04_gee_features.js    GEE öznitelikleri ve rasterlar (Earth Engine Code Editor)
   04b_gee_kontrol.py    GEE çıktı kontrolü
-  05_birlestir.py       Tüm öznitelikleri tek veri setinde birleştirir
+  04c_gee_guncelle.py   Koordinatı düzeltilen noktaların GEE değerlerini rasterlardan günceller
+  05_birlestir.py       Tüm öznitelikleri tek veri setinde birleştirir (regression_dataset.csv)
+  05_model.py           RF / XGBoost / LightGBM, hiperparametre arama, mekânsal blok CV, SHAP
+  06_grid_tahmin.py     100 m ızgarada değer ve fiyat endeksi tahmini
 data/processed/         value_points, osm_features, gee_features, lisa, regression_dataset
 data/rasters/           100 m GEE rasterları (EPSG:32636)
 models/                 Eğitilmiş en iyi model ve metadata
@@ -64,6 +67,8 @@ python notebooks/01_temizleme.py
 python notebooks/02_osm.py
 python notebooks/03_moran_lisa.py
 python notebooks/05_birlestir.py
+python notebooks/05_model.py
+python notebooks/06_grid_tahmin.py
 ```
 
 `04_gee_features.js`, Google Earth Engine Code Editor'da çalıştırılır.
@@ -80,8 +85,16 @@ streamlit run app/app.py
 2. **Öznitelikler:** 7 OSM mesafesi ve 10 GEE özniteliği (100 m ızgara, 250 m komşuluk ortalaması).
 3. **Mekânsal otokorelasyon:** log birim fiyat üzerinde Global Moran's I = **0,542** (z = 21,47, p = 0,001; k = 8 KNN, 999 permütasyon).
    LISA: HH 80, LL 63, HL 14, LH 6, anlamsız 137 nokta. Güçlü kümelenme, modellerde **mekânsal blok çapraz doğrulama** kullanılmasını gerekli kılar.
-4. **Modelleme:** Random Forest, XGBoost ve LightGBM; mekânsal blok CV ile R² ve RMSE, SHAP ile öznitelik önemi.
-5. **Değer yüzeyi:** En iyi modelle 100 m ızgarada fiyat endeksi tahmini.
+4. **Modelleme:** Random Forest, XGBoost ve LightGBM, log birim fiyat üzerinde; hiperparametre araması ve mekânsal blok CV (5 km bloklar, GroupKFold 5).
+
+   | Model | R² (blok CV) | RMSE (TL/m²) | MAE (TL/m²) |
+   |---|---|---|---|
+   | **Random Forest** | **0,662** | **2506** | 1247 |
+   | XGBoost | 0,655 | 2530 | 1209 |
+   | LightGBM | 0,644 | 2570 | 1326 |
+
+   SHAP'e göre en etkili öznitelikler: gece ışığı (viirs), imar grubu (tarla/konut), parsel alanı, merkeze uzaklık, okula ve hastaneye uzaklık.
+5. **Değer yüzeyi:** En iyi model (Random Forest) ile 100 m ızgarada TL/m² ve fiyat endeksi (referans parsel = 100) haritaları.
 6. **Karar destek uygulaması:** Harita, makul fiyat kontrolü (±%15), arama/filtreleme, senaryo analizi.
 
 ## Lisans
