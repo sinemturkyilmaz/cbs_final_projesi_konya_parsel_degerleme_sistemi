@@ -1,3 +1,4 @@
+import geopandas as gpd
 import pandas as pd
 
 vp  = pd.read_csv("data/processed/value_points.csv", encoding="utf-8-sig")
@@ -22,3 +23,18 @@ print(f"{len(df)} ilan, {len(df.columns)} sütun")
 
 df.to_csv("data/processed/regression_dataset.csv", index=False, encoding="utf-8-sig")
 print("Yazıldı: data/processed/regression_dataset.csv")
+
+# value_points.gpkg ve .shp: tüm öznitelikleri içeren nokta katmanı (EPSG:4326)
+tam = vp.merge(osm, on="point_id").merge(gee, on="point_id")
+gdf = gpd.GeoDataFrame(tam, geometry=gpd.points_from_xy(tam.longitude, tam.latitude), crs=4326)
+gdf.to_file("data/processed/value_points.gpkg", layer="value_points", driver="GPKG")
+
+# Shapefile sütun adları en fazla 10 karakter olabilir
+kisa = {"ilan_tarihi": "ilan_tarih", "imar_durumu": "imar_durum", "tapu_durumu": "tapu_durum",
+        "toplama_tarihi": "toplama_tr", "dist_ana_yol": "d_ana_yol", "dist_okul": "d_okul",
+        "dist_hastane": "d_hastane", "dist_sanayi": "d_sanayi", "dist_demiryolu": "d_demiryol",
+        "dist_su": "d_su", "dist_merkez": "d_merkez", "arazi_ortusu": "arazi_ort",
+        "yapi_degisim": "yapi_degis"}
+assert all(len(kisa.get(c, c)) <= 10 for c in gdf.columns if c != "geometry")
+gdf.rename(columns=kisa).to_file("data/processed/shp/value_points.shp", encoding="utf-8")
+print(f"Yazıldı: value_points.gpkg ve shp/value_points.shp ({len(gdf.columns) - 1} öznitelik)")

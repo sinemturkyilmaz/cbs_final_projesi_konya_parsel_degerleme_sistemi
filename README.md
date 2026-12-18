@@ -1,7 +1,7 @@
 # Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi — Konya
 
-Karabük Üniversitesi, Bilgisayar Mühendisliği — BSM419 Final Projesi (2026)
-Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
+**Ders:** BSM419 / CME434 Coğrafi Bilgi Sistemleri — Karabük Üniversitesi, Bilgisayar Mühendisliği Bölümü (Final Projesi, 2026)
+**Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
 
 Bu proje, Konya'daki 300 arsa ilanından elde edilen birim fiyatları (TL/m²) uzaktan algılama (Google Earth Engine) ve OpenStreetMap yakınlık öznitelikleriyle birleştirir. Ardından makine öğrenmesi modelleriyle bölge genelinde arsa değer yüzeyi üretir ve sonuçları bir Streamlit karar destek uygulamasında sunar.
 
@@ -9,11 +9,11 @@ Bu proje, Konya'daki 300 arsa ilanından elde edilen birim fiyatları (TL/m²) u
 
 ## Ekip
 
-| Üye | Sorumluluk |
-|---|---|
-| Sinem Türkyılmaz | Veri toplama, temizleme, OSM öznitelikleri, Moran's I / LISA, veri birleştirme, dokümantasyon |
-| Beyza Nur Eker | Veri toplama, GEE öznitelikleri, makine öğrenmesi modelleri, grid tahmini |
-| Ayşe Beyza Kulaç | Veri toplama, Streamlit karar destek uygulaması |
+| Üye | Öğrenci No | Sorumluluk |
+|---|---|---|
+| Sinem Türkyılmaz | _(eklenecek)_ | Veri toplama, temizleme, OSM öznitelikleri, Moran's I / LISA, veri birleştirme, dokümantasyon |
+| Beyza Nur Eker | _(eklenecek)_ | Veri toplama, GEE öznitelikleri, makine öğrenmesi modelleri, grid tahmini |
+| Ayşe Beyza Kulaç | _(eklenecek)_ | Veri toplama, Streamlit karar destek uygulaması |
 
 ## Uygulama ve DOI
 
@@ -42,7 +42,8 @@ notebooks/
   05_birlestir.py       Tüm öznitelikleri tek veri setinde birleştirir (regression_dataset.csv)
   05_model.py           RF / XGBoost / LightGBM, hiperparametre arama, mekânsal blok CV, SHAP
   06_grid_tahmin.py     100 m ızgarada değer ve fiyat endeksi tahmini
-data/processed/         value_points, osm_features, gee_features, lisa, regression_dataset
+data/processed/         value_points (csv/gpkg/geojson, shp/), osm_features, gee_features, lisa,
+                        regression_dataset, grid_predictions
 data/rasters/           100 m GEE rasterları (EPSG:32636)
 models/                 Eğitilmiş en iyi model ve metadata
 outputs/                Harita ve analiz çıktıları
