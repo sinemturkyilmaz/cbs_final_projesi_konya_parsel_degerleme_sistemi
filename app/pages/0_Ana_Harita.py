@@ -9,8 +9,6 @@ from utils.data_loader import load_grid, load_listings
 from utils.layout import render_header
 from utils.predictor import get_model_state, predict_point
 
-st.set_page_config(page_title="CBS Arsa Değerleme Sistemi", layout="wide")
-
 df_base = load_listings()
 model_state = get_model_state(df_base)
 df = st.session_state.get("active_df", df_base)
@@ -28,12 +26,20 @@ with st.sidebar:
     show_index_heat = st.checkbox("Arazi Fiyat Endeksi Haritası", value=True)
 
     st.markdown("### Tıklanan Nokta Varsayılanları")
-    imar_opts = sorted(df["imar_durumu"].unique().tolist())
+    imar_opts = sorted(df["imar_grup"].unique().tolist())
     tapu_opts = sorted(df["tapu_durumu"].unique().tolist())
-    sel_imar = st.selectbox("İmar Durumu", imar_opts)
-    sel_tapu = st.selectbox("Tapu Durumu", tapu_opts)
+    sel_imar = st.selectbox(
+        "İmar Grubu",
+        imar_opts,
+        index=imar_opts.index("konut") if "konut" in imar_opts else 0,
+    )
+    sel_tapu = st.selectbox(
+        "Tapu Durumu",
+        tapu_opts,
+        index=tapu_opts.index("müstakil") if "müstakil" in tapu_opts else 0,
+    )
     sel_m2 = st.number_input(
-        "Parsel Alanı (m²)", min_value=50, max_value=500000, value=1000, step=50
+        "Parsel Alanı (m²)", min_value=50, max_value=500000, value=500, step=50
     )
     sel_kaks = st.number_input(
         "Emsal (KAKS)", min_value=0.0, max_value=5.0, value=0.30, step=0.05
@@ -45,9 +51,9 @@ with st.sidebar:
         f"R²: {model_state['r2']:.3f} | RMSE: {model_state['rmse']:,.0f} TL/m²"
     )
 
-median_price = model_state["median_price"]
+ref_price = model_state.get("index_ref_price", model_state["median_price"])
 df_map = df.copy()
-df_map["fiyat_endeksi"] = (df_map["unit_tl_m2"] / median_price) * 100.0
+df_map["fiyat_endeksi"] = (df_map["unit_tl_m2"] / ref_price) * 100.0
 
 
 def index_color(idx: float) -> str:
@@ -69,21 +75,20 @@ with col_map:
         if grid_df is not None and {"latitude", "longitude", "price_index"}.issubset(
             grid_df.columns
         ):
-            heat_data = (
-                grid_df[["latitude", "longitude", "price_index"]]
-                .dropna()
-                .values.tolist()
-            )
+            g_plot = grid_df[["latitude", "longitude", "price_index"]].dropna()
+            if len(g_plot) > 12000:
+                g_plot = g_plot.sample(12000, random_state=42)
+            heat_data = g_plot.values.tolist()
         else:
             heat_data = df_map[
                 ["latitude", "longitude", "fiyat_endeksi"]
             ].values.tolist()
-        HeatMap(heat_data, radius=18, blur=14, max_zoom=13).add_to(m)
+        HeatMap(heat_data, radius=14, blur=12, max_zoom=13).add_to(m)
 
     if show_points:
         for _, r in df_map.iterrows():
             popup_html = (
-                f"<b>İmar:</b> {r['imar_durumu']}<br>"
+                f"<b>İmar Grubu:</b> {r['imar_grup']}<br>"
                 f"<b>Tapu:</b> {r['tapu_durumu']}<br>"
                 f"<b>Alan:</b> {r['m2']:,.0f} m²<br>"
                 f"<b>Birim Fiyat:</b> {r['unit_tl_m2']:,.0f} TL/m²<br>"
@@ -110,7 +115,7 @@ with col_map:
 
 with col_info:
     st.markdown("### Konum Değerleme Sonucu")
-    st.metric("Çalışma Alanı Medyanı (Endeks = 100)", f"{median_price:,.0f} TL/m²")
+    st.metric("Referans Medyan (Endeks = 100)", f"{ref_price:,.0f} TL/m²")
 
     clicked = map_out.get("last_clicked") if map_out else None
     if clicked:
@@ -121,7 +126,7 @@ with col_info:
                 "latitude": lat,
                 "longitude": lon,
                 "m2": sel_m2,
-                "imar_durumu": sel_imar,
+                "imar_grup": sel_imar,
                 "tapu_durumu": sel_tapu,
                 "kaks": sel_kaks,
             },
@@ -136,7 +141,7 @@ with col_info:
         st.markdown("**En Yakın İlan Özeti**")
         st.write(
             {
-                "İmar Durumu": nearest["imar_durumu"],
+                "İmar Grubu": nearest["imar_grup"],
                 "Tapu Durumu": nearest["tapu_durumu"],
                 "Alan (m²)": f"{nearest['m2']:,.0f}",
                 "Birim Fiyat (TL/m²)": f"{nearest['unit_tl_m2']:,.0f}",
