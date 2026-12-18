@@ -1,0 +1,4 @@
+﻿Model,En iyi parametreler,R2 varsayılan (blok CV),RMSE varsayılan (blok CV),R2 (blok CV),RMSE (blok CV),MAE (blok CV),R2 (rastgele CV),RMSE (rastgele CV)
+Random Forest,"{'max_depth': None, 'max_features': 0.5, 'min_samples_leaf': 1, 'n_estimators': 300}",0.6618552540891182,2505.2991255698494,0.6615709988528733,2506.3519214560406,1246.7399128814798,0.6789256691988295,2441.2432639993885
+XGBoost,"{'colsample_bytree': 0.7, 'learning_rate': 0.03, 'max_depth': 3, 'n_estimators': 300, 'subsample': 0.8}",0.6241737408060428,2641.2032655603916,0.6552776099233367,2529.548501909989,1208.7426029005712,0.680487179963732,2435.2996655508005
+LightGBM,"{'colsample_bytree': 0.7, 'learning_rate': 0.08, 'min_child_samples': 5, 'n_estimators': 300, 'num_leaves': 16}",0.6056143763017259,2705.632472999688,0.6441872175591444,2569.9166487480893,1326.4157162668964,0.6555901594177476,2528.4015088297238
