@@ -1,0 +1,98 @@
+{
+  "model_name": "Random Forest",
+  "version": "v1.0",
+  "trained_at": "2026-12-18 16:21",
+  "n_rows": 300,
+  "excluded_point_ids": [],
+  "target": "unit_tl_m2 (TL/m², model log ölçeğinde eğitildi, tahmin TL/m² döner)",
+  "feature_columns": [
+    "m2",
+    "kaks",
+    "gabari",
+    "dist_ana_yol",
+    "dist_okul",
+    "dist_hastane",
+    "dist_sanayi",
+    "dist_demiryolu",
+    "dist_su",
+    "dist_merkez",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "viirs",
+    "yukseklik",
+    "egim",
+    "yapi_payi",
+    "tarim_payi",
+    "yapi_degisim",
+    "imar_grup",
+    "tapu_durumu",
+    "arazi_ortusu"
+  ],
+  "numeric_columns": [
+    "m2",
+    "kaks",
+    "gabari",
+    "dist_ana_yol",
+    "dist_okul",
+    "dist_hastane",
+    "dist_sanayi",
+    "dist_demiryolu",
+    "dist_su",
+    "dist_merkez",
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "viirs",
+    "yukseklik",
+    "egim",
+    "yapi_payi",
+    "tarim_payi",
+    "yapi_degisim"
+  ],
+  "categorical_columns": [
+    "imar_grup",
+    "tapu_durumu",
+    "arazi_ortusu"
+  ],
+  "categories": {
+    "imar_grup": [
+      "bag_bahce",
+      "konut",
+      "sanayi",
+      "tarla",
+      "ticari"
+    ],
+    "tapu_durumu": [
+      "hisseli",
+      "müstakil"
+    ],
+    "arazi_ortusu": [
+      "10",
+      "30",
+      "40",
+      "50",
+      "60"
+    ]
+  },
+  "cv": "Mekânsal blok CV: 5 km bloklar, GroupKFold(5)",
+  "r2": 0.6616,
+  "rmse": 2506.4,
+  "mae": 1246.7,
+  "median_unit_price": 1781.778210405616,
+  "best_params": {
+    "max_depth": null,
+    "max_features": 0.5,
+    "min_samples_leaf": 1,
+    "n_estimators": 300
+  },
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "index_reference_tl_m2": 1309.1,
+  "index_note": "Fiyat endeksi = tahmin_tl_m2 / index_reference_tl_m2 x 100. Referans, 100 m ızgaradaki referans parsel (500 m² konut, müstakil) tahminlerinin medyanıdır."
+}
