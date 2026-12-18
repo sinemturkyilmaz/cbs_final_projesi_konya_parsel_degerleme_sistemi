@@ -21,22 +21,26 @@ Koordinat sistemleri: `latitude`/`longitude` için EPSG:4326 (WGS84), `x`/`y` ve
 
 | Sütun | Açıklama | Tür / Birim | Kaynak |
 |---|---|---|---|
-| unit_tl_m2 | Birim fiyat = fiyat / m² | TL/m² | İlan |
-| log_unit_tl_m2 | Birim fiyatın doğal logaritması (modelde hedef) | ln(TL/m²) | `05_birlestir.py` |
+| unit_tl_m2 | Birim fiyat = fiyat / m² (model log ölçeğinde eğitilir, tahmini TL/m² olarak döndürür) | TL/m² | İlan |
 
 ## 3. İlan öznitelikleri
 
 | Sütun | Açıklama | Tür / Değerler | Kaynak |
 |---|---|---|---|
+| fiyat | İlan fiyatı (modelde kullanılmaz, hedefi sızdırır) | TL | İlan |
 | m2 | Parsel alanı | m² | İlan |
+| kaks | Kat alanı katsayısı (emsal); 62 ilanda dolu | sayı | İlan |
+| gabari | Bina yükseklik sınırı; 21 ilanda dolu | m | İlan |
+| imar_durumu | İlandaki ham imar durumu (modelde kullanılmaz) | metin | İlan |
 | imar_grup | Gruplanmış imar durumu | kategorik: konut, tarla, bag_bahce, ticari, sanayi | İlan (`01_temizleme.py` ile gruplandı) |
 | tapu_durumu | Tapu durumu | kategorik: müstakil, hisseli | İlan |
 | kimden | İlan veren | kategorik: emlak ofisinden, sahibinden | İlan |
 
 İmar gruplama kuralı: tarla / arazi / tarla+bağ → `tarla`; konut / villa → `konut`; ticari / ticari+konut → `ticari`; bağ & bahçe → `bag_bahce`; sanayi → `sanayi`.
 
-`value_points.csv` dosyasında ayrıca `ilan_tarihi`, `toplama_tarihi`, `fiyat`, `imar_durumu` (ham), `kaks` ve `gabari` sütunları bulunur.
-`kaks` (62 ilanda dolu) ve `gabari` (19 ilanda dolu) çok eksik olduğu için modele alınmadı.
+`value_points.csv` dosyasında ayrıca `ilan_tarihi` ve `toplama_tarihi` sütunları bulunur.
+`kaks` ve `gabari` çoğunlukla boştur; model (`05_model.py`) bu boşlukları kendi içinde doldurur.
+`kimden` bilgi amaçlıdır ve modelde kullanılmaz.
 
 ## 4. OSM yakınlık öznitelikleri (`02_osm.py`)
 
@@ -86,3 +90,10 @@ Not: `viirs` ile `yapi_payi` arasındaki korelasyon 0,88'dir.
 | `data/processed/lisa.gpkg` | point_id, unit_tl_m2, `lisa_kume` (HH, LL, HL, LH, Anlamsız; p < 0,05), `lisa_p` (999 permütasyon) |
 | `outputs/moran_sonuc.txt` | Global Moran's I sonucu |
 | `outputs/lisa_harita.png` | LISA küme haritası |
+| `outputs/model_karsilastirma.csv` | RF / XGBoost / LightGBM: mekânsal blok CV ve rastgele CV ile R², RMSE, MAE |
+| `outputs/hiperparametre_sonuclari.csv` | Hiperparametre arama sonuçları |
+| `outputs/shap_onem.csv`, `shap_onem.png`, `shap_ozet.png` | SHAP öznitelik önemleri |
+| `outputs/cv_bloklari.png`, `gercek_tahmin.png` | CV blokları ve gerçek–tahmin grafiği |
+| `models/best_model.joblib`, `model_metadata.json` | En iyi model (Random Forest) ve metadata |
+| `data/processed/grid_predictions.parquet` | 100 m ızgara tahminleri (latitude, longitude, tahmin_tl_m2, price_index) |
+| `outputs/arazi_degeri_tl_m2_100m.tif`, `fiyat_endeksi_100m.tif` | Değer yüzeyi rasterları; endeks = tahmin / 1309,1 TL/m² × 100 (500 m² müstakil konut referans parselin medyanı) |
