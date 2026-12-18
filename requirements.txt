@@ -1,0 +1,24 @@
+# Uygulama (Streamlit Community Cloud bu dosyayı kullanır)
+streamlit>=1.40
+streamlit-folium>=0.22
+folium>=0.17
+plotly>=5.20
+pandas>=2.2
+numpy>=2.0
+pyarrow>=15
+joblib>=1.4
+geopandas>=1.0
+rasterio>=1.4
+shapely>=2.0
+pyproj>=3.6
+# Kayıtlı model (models/best_model.joblib) bu sürümlerle eğitildi; farklı sürüm yüklenemeyebilir
+scikit-learn==1.9.1
+xgboost==3.4.1
+lightgbm==4.7.0
+# Not defterleri (notebooks/) için
+shap>=0.46
+matplotlib>=3.8
+libpysal>=4.10
+esda>=2.5
+pyogrio>=0.9
+openpyxl>=3.1
