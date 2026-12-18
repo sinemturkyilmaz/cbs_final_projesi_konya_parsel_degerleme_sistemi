@@ -21,3 +21,4 @@ matplotlib>=3.8
 libpysal>=4.10
 esda>=2.5
 pyogrio>=0.9
+openpyxl>=3.1
