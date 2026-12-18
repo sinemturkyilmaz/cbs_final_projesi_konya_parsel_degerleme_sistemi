@@ -5,7 +5,8 @@ Birleştirme anahtarı: `point_id`.
 Koordinat sistemleri: `latitude`/`longitude` için EPSG:4326 (WGS84), `x`/`y` ve tüm mesafeler için EPSG:32636 (UTM 36N).
 
 > **Gizlilik:** İlan numarası, ilan URL'si, satıcı adı ve telefon numarası veri setinde **yoktur**.
-> İlan no ↔ point_id eşleştirmesi yalnızca raporun gizli ekinde verilir.
+> Yönergede `regression_dataset.csv` için `ilan_no` sütunu istenmektedir. Ancak yönerge ilan no ve URL'nin GitHub'da yayımlanmamasını da şart koştuğu için
+> bu sütunun yerine `point_id` kullanılmıştır. İlan no ↔ URL ↔ point_id eşleştirmesi yalnızca raporun gizli ekinde verilir.
 
 ## 1. Kimlik ve konum
 
@@ -83,7 +84,9 @@ Not: `viirs` ile `yapi_payi` arasındaki korelasyon 0,88'dir.
 
 | Dosya | İçerik |
 |---|---|
-| `data/processed/value_points.csv/.gpkg/.geojson` | Temizlenmiş 300 ilan noktası (gizli alanlar hariç) |
+| `data/processed/value_points.csv`, `.geojson` | Temizlenmiş 300 ilan noktası, yalnızca ilan bilgileri (`01_temizleme.py`) |
+| `data/processed/value_points.gpkg` | 300 nokta + tüm öznitelikler (ilan, OSM, GEE), EPSG:4326 (`05_birlestir.py`) |
+| `data/processed/shp/value_points.shp` | Aynı katmanın shapefile hâli (kısaltılmış sütun adları aşağıda) |
 | `data/processed/osm_features.csv` | point_id + 7 OSM mesafesi |
 | `data/processed/osm_katmanlar.gpkg` | Mesafe hesabında kullanılan OSM katmanları |
 | `data/processed/gee_features.csv` | point_id + 10 GEE özniteliği |
@@ -97,3 +100,23 @@ Not: `viirs` ile `yapi_payi` arasındaki korelasyon 0,88'dir.
 | `models/best_model.joblib`, `model_metadata.json` | En iyi model (Random Forest) ve metadata |
 | `data/processed/grid_predictions.parquet` | 100 m ızgara tahminleri (latitude, longitude, tahmin_tl_m2, price_index) |
 | `outputs/arazi_degeri_tl_m2_100m.tif`, `fiyat_endeksi_100m.tif` | Değer yüzeyi rasterları; endeks = tahmin / 1309,1 TL/m² × 100 (500 m² müstakil konut referans parselin medyanı) |
+
+## 7. Shapefile sütun adı kısaltmaları
+
+Shapefile sütun adları en fazla 10 karakter olabildiği için `value_points.shp` dosyasında şu kısaltmalar kullanılmıştır:
+
+| Tam ad | Shapefile adı |
+|---|---|
+| ilan_tarihi | ilan_tarih |
+| toplama_tarihi | toplama_tr |
+| imar_durumu | imar_durum |
+| tapu_durumu | tapu_durum |
+| dist_ana_yol | d_ana_yol |
+| dist_okul | d_okul |
+| dist_hastane | d_hastane |
+| dist_sanayi | d_sanayi |
+| dist_demiryolu | d_demiryol |
+| dist_su | d_su |
+| dist_merkez | d_merkez |
+| arazi_ortusu | arazi_ort |
+| yapi_degisim | yapi_degis |
