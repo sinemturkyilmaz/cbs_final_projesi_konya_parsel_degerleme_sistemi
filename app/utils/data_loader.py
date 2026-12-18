@@ -11,6 +11,30 @@ GRID_CSV = ROOT_DIR / "data" / "processed" / "grid_predictions.csv"
 SENSITIVE_COLS = {"url", "URL", "ilan_no", "İlan No", "ilan_no_raw"}
 
 
+def map_imar_grup(val) -> str:
+    s = str(val).strip().lower()
+    if s in ("bag_bahce", "konut", "sanayi", "tarla", "ticari"):
+        return s
+    if "ticari" in s:
+        return "ticari"
+    if "sanayi" in s:
+        return "sanayi"
+    if "bağ" in s or "bag" in s or "bahçe" in s or "bahce" in s:
+        return "bag_bahce"
+    if "konut" in s or "villa" in s:
+        return "konut"
+    return "tarla"
+
+
+def clean_arazi_ortusu(val) -> str:
+    if pd.isna(val):
+        return "40"
+    try:
+        return str(int(float(val)))
+    except Exception:
+        return str(val).strip()
+
+
 @st.cache_data
 def load_listings() -> pd.DataFrame:
     path = REGRESSION_CSV if REGRESSION_CSV.exists() else VALUE_POINTS_CSV
@@ -23,19 +47,35 @@ def load_listings() -> pd.DataFrame:
         columns=[c for c in df.columns if c in SENSITIVE_COLS], errors="ignore"
     )
 
-    num_cols = ["latitude", "longitude", "m2", "fiyat", "unit_tl_m2", "kaks", "gabari"]
-    for col in num_cols:
+    for col in ["latitude", "longitude", "m2", "fiyat", "unit_tl_m2", "kaks", "gabari"]:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
     if "unit_tl_m2" not in df.columns and {"fiyat", "m2"}.issubset(df.columns):
         df["unit_tl_m2"] = df["fiyat"] / df["m2"]
 
-    for col in ["imar_durumu", "tapu_durumu", "kimden"]:
-        if col in df.columns:
-            df[col] = (
-                df[col].fillna("belirtilmemiş").astype(str).str.strip().str.lower()
-            )
+    if "imar_durumu" in df.columns:
+        df["imar_durumu"] = (
+            df["imar_durumu"].fillna("tarla").astype(str).str.strip().str.lower()
+        )
+
+    if "imar_grup" in df.columns:
+        df["imar_grup"] = df["imar_grup"].apply(map_imar_grup)
+    elif "imar_durumu" in df.columns:
+        df["imar_grup"] = df["imar_durumu"].apply(map_imar_grup)
+    else:
+        df["imar_grup"] = "tarla"
+
+    if "imar_durumu" not in df.columns:
+        df["imar_durumu"] = df["imar_grup"]
+
+    if "tapu_durumu" in df.columns:
+        df["tapu_durumu"] = (
+            df["tapu_durumu"].fillna("müstakil").astype(str).str.strip().str.lower()
+        )
+
+    if "arazi_ortusu" in df.columns:
+        df["arazi_ortusu"] = df["arazi_ortusu"].apply(clean_arazi_ortusu)
 
     df = df.dropna(subset=["latitude", "longitude", "unit_tl_m2", "m2"]).reset_index(
         drop=True
