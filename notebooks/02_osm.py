@@ -20,6 +20,10 @@ katmanlar = {
     "dist_sanayi":    [("gis_osm_landuse_a_free_1", "fclass = 'industrial'")],
     "dist_demiryolu": [("gis_osm_railways_free_1", "fclass = 'rail'")],
     "dist_su":        [("gis_osm_water_a_free_1", None)],
+    "dist_park":      [("gis_osm_landuse_a_free_1", "fclass = 'park'"),
+                       ("gis_osm_pois_a_free_1", "fclass = 'park'")],
+    "dist_durak":     [("gis_osm_transport_free_1",
+                        "fclass IN ('bus_stop','bus_station','tram_stop','railway_station','railway_halt')")],
 }
 
 out = pts.to_crs(32636)[["point_id", "geometry"]].copy()
