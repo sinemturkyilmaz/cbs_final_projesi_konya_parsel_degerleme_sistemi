@@ -11,9 +11,9 @@ Bu proje, Konya'daki 300 arsa ilanından elde edilen birim fiyatları (TL/m²) u
 
 | Üye | Öğrenci No | Sorumluluk |
 |---|---|---|
-| Sinem Türkyılmaz | _(eklenecek)_ | Veri toplama, temizleme, OSM öznitelikleri, Moran's I / LISA, veri birleştirme, dokümantasyon |
-| Beyza Nur Eker | _(eklenecek)_ | Veri toplama, GEE öznitelikleri, makine öğrenmesi modelleri, grid tahmini |
-| Ayşe Beyza Kulaç | _(eklenecek)_ | Veri toplama, Streamlit karar destek uygulaması |
+| Sinem Türkyılmaz | 2210205017 | Veri toplama, temizleme, OSM öznitelikleri, Moran's I / LISA, veri birleştirme, dokümantasyon |
+| Beyza Nur Eker | 2210205034 | Veri toplama, GEE öznitelikleri, makine öğrenmesi modelleri, grid tahmini |
+| Ayşe Beyza Kulaç | 2210205025 | Veri toplama, Streamlit karar destek uygulaması |
 
 ## Uygulama ve DOI
 
