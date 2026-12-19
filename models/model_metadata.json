@@ -1,7 +1,7 @@
 {
   "model_name": "Random Forest",
   "version": "v1.0",
-  "trained_at": "2026-12-18 16:21",
+  "trained_at": "2026-12-19 18:00",
   "n_rows": 300,
   "excluded_point_ids": [],
   "target": "unit_tl_m2 (TL/m², model log ölçeğinde eğitildi, tahmin TL/m² döner)",
@@ -15,6 +15,8 @@
     "dist_sanayi",
     "dist_demiryolu",
     "dist_su",
+    "dist_park",
+    "dist_durak",
     "dist_merkez",
     "ndvi",
     "ndbi",
@@ -39,6 +41,8 @@
     "dist_sanayi",
     "dist_demiryolu",
     "dist_su",
+    "dist_park",
+    "dist_durak",
     "dist_merkez",
     "ndvi",
     "ndbi",
@@ -76,15 +80,15 @@
     ]
   },
   "cv": "Mekânsal blok CV: 5 km bloklar, GroupKFold(5)",
-  "r2": 0.6616,
-  "rmse": 2506.4,
-  "mae": 1246.7,
+  "r2": 0.6728,
+  "rmse": 2464.3,
+  "mae": 1219.9,
   "median_unit_price": 1781.778210405616,
   "best_params": {
-    "max_depth": null,
-    "max_features": 0.5,
+    "max_depth": 12,
+    "max_features": 1.0,
     "min_samples_leaf": 1,
-    "n_estimators": 300
+    "n_estimators": 600
   },
   "library_versions": {
     "scikit-learn": "1.9.1",
@@ -93,6 +97,6 @@
     "numpy": "2.5.3",
     "pandas": "3.0.5"
   },
-  "index_reference_tl_m2": 1309.1,
+  "index_reference_tl_m2": 1355.9,
   "index_note": "Fiyat endeksi = tahmin_tl_m2 / index_reference_tl_m2 x 100. Referans, 100 m ızgaradaki referans parsel (500 m² konut, müstakil) tahminlerinin medyanıdır."
 }
