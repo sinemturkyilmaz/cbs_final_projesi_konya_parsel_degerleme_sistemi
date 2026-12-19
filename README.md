@@ -17,7 +17,7 @@ Bu proje, Konya'daki 300 arsa ilanından elde edilen birim fiyatları (TL/m²) u
 
 ## Uygulama ve DOI
 
-- Streamlit uygulaması: _(yayınlanınca eklenecek)_
+- **Streamlit uygulaması:** https://cbsfinalprojesikonyaparseldegerlemesistemi-zpawx6ytugneah2od3h.streamlit.app/
 - Zenodo DOI: _(GitHub Release sonrası eklenecek)_
 
 ## Veri
@@ -83,7 +83,7 @@ streamlit run app/app.py
 ## Yöntem özeti
 
 1. **Veri toplama ve kalite kontrolü:** Mükerrer ilanlar, koordinat aralığı, birim fiyat formülü, tarih ve kategori tutarlılığı kontrol edildi. Hatalı koordinatlar (ör. göl içinde kalan nokta, birbirine çok yakın mükerrer parseller) düzeltildi; kaldırılan ilanların yerine yenileri girildi.
-2. **Öznitelikler:** 7 OSM mesafesi ve 10 GEE özniteliği (100 m ızgara, 250 m komşuluk ortalaması).
+2. **Öznitelikler:** 9 OSM mesafesi (ana yol, okul, hastane, sanayi, demiryolu, su, park, toplu taşıma durağı, merkez) ve 10 GEE özniteliği (100 m ızgara, 250 m komşuluk ortalaması).
 3. **Mekânsal otokorelasyon:** log birim fiyat üzerinde Global Moran's I = **0,542** (z = 21,47, p = 0,001; k = 8 KNN, 999 permütasyon).
    LISA: HH 80, LL 63, HL 14, LH 6, anlamsız 137 nokta. Güçlü kümelenme, modellerde **mekânsal blok çapraz doğrulama** kullanılmasını gerekli kılar.
 4. **Modelleme:** Random Forest, XGBoost ve LightGBM, log birim fiyat üzerinde; hiperparametre araması ve mekânsal blok CV (5 km bloklar, GroupKFold 5).

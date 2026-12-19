@@ -35,13 +35,12 @@ Koordinat sistemleri: `latitude`/`longitude` için EPSG:4326 (WGS84), `x`/`y` ve
 | imar_durumu | İlandaki ham imar durumu (modelde kullanılmaz) | metin | İlan |
 | imar_grup | Gruplanmış imar durumu | kategorik: konut, tarla, bag_bahce, ticari, sanayi | İlan (`01_temizleme.py` ile gruplandı) |
 | tapu_durumu | Tapu durumu | kategorik: müstakil, hisseli | İlan |
-| kimden | İlan veren | kategorik: emlak ofisinden, sahibinden | İlan |
 
 İmar gruplama kuralı: tarla / arazi / tarla+bağ → `tarla`; konut / villa → `konut`; ticari / ticari+konut → `ticari`; bağ & bahçe → `bag_bahce`; sanayi → `sanayi`.
 
 `value_points.csv` dosyasında ayrıca `ilan_tarihi` ve `toplama_tarihi` sütunları bulunur.
 `kaks` ve `gabari` çoğunlukla boştur; model (`05_model.py`) bu boşlukları kendi içinde doldurur.
-`kimden` bilgi amaçlıdır ve modelde kullanılmaz.
+İlandaki "Kimden" bilgisi modelde kullanılmadığı için yönerge gereği açık dosyalarda yayımlanmaz; yalnızca ekibin gizli dosyasında (`data/private`, depoda yok) tutulur.
 
 ## 4. OSM yakınlık öznitelikleri (`02_osm.py`)
 
@@ -55,7 +54,9 @@ Tüm değerler en yakın objeye olan düz (öklid) mesafedir; birim metre, EPSG:
 | dist_hastane | En yakın hastaneye mesafe | gis_osm_pois_free_1 + pois_a: hospital |
 | dist_sanayi | En yakın sanayi alanına mesafe | gis_osm_landuse_a_free_1: industrial |
 | dist_demiryolu | En yakın demiryoluna mesafe | gis_osm_railways_free_1: rail |
-| dist_su | En yakın su yüzeyine mesafe | gis_osm_water_a_free_1 (tümü) |
+| dist_su | En yakın su yüzeyine (göl, baraj, nehir alanı) mesafe | gis_osm_water_a_free_1 (tümü) |
+| dist_park | En yakın park / yeşil alana mesafe | gis_osm_landuse_a_free_1 + pois_a: park |
+| dist_durak | En yakın toplu taşıma durağına mesafe (otobüs, tramvay, tren) | gis_osm_transport_free_1: bus_stop, bus_station, tram_stop, railway_station, railway_halt |
 | dist_merkez | Konya merkezine (Alaaddin Tepesi, 37.8728 K, 32.4925 D) mesafe | Sabit nokta |
 
 Not: `dist_demiryolu` ile `dist_merkez` arasındaki korelasyon 0,96'dır. SHAP yorumunda bu ikisi birlikte değerlendirilmelidir.
@@ -87,7 +88,7 @@ Not: `viirs` ile `yapi_payi` arasındaki korelasyon 0,88'dir.
 | `data/processed/value_points.csv`, `.geojson` | Temizlenmiş 300 ilan noktası, yalnızca ilan bilgileri (`01_temizleme.py`) |
 | `data/processed/value_points.gpkg` | 300 nokta + tüm öznitelikler (ilan, OSM, GEE), EPSG:4326 (`05_birlestir.py`) |
 | `data/processed/shp/value_points.shp` | Aynı katmanın shapefile hâli (kısaltılmış sütun adları aşağıda) |
-| `data/processed/osm_features.csv` | point_id + 7 OSM mesafesi |
+| `data/processed/osm_features.csv` | point_id + 9 OSM mesafesi |
 | `data/processed/osm_katmanlar.gpkg` | Mesafe hesabında kullanılan OSM katmanları |
 | `data/processed/gee_features.csv` | point_id + 10 GEE özniteliği |
 | `data/processed/lisa.gpkg` | point_id, unit_tl_m2, `lisa_kume` (HH, LL, HL, LH, Anlamsız; p < 0,05), `lisa_p` (999 permütasyon) |
@@ -117,6 +118,8 @@ Shapefile sütun adları en fazla 10 karakter olabildiği için `value_points.sh
 | dist_sanayi | d_sanayi |
 | dist_demiryolu | d_demiryol |
 | dist_su | d_su |
+| dist_park | d_park |
+| dist_durak | d_durak |
 | dist_merkez | d_merkez |
 | arazi_ortusu | arazi_ort |
 | yapi_degisim | yapi_degis |

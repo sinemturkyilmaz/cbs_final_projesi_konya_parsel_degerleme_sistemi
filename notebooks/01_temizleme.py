@@ -38,9 +38,10 @@ df.insert(0, "point_id", range(1, len(df) + 1))
 # 7) Özel dosya (URL ve ilan no burada kalıyor, GitHub'a gitmez)
 df.to_csv("data/private/ilanlar_tam.csv", index=False, encoding="utf-8-sig")
 
-# 8) Açık dosyalar: URL ve ilan no YOK
+# 8) Açık dosyalar: URL, ilan no ve modelde kullanılmayan "kimden" YOK
+#    (yönerge: yalnızca modelin ihtiyaç duyduğu değişkenler yayımlanır)
 gdf = gpd.GeoDataFrame(
-    df.drop(columns=["ilan_no", "url"]),
+    df.drop(columns=["ilan_no", "url", "kimden"]),
     geometry=gpd.points_from_xy(df["longitude"], df["latitude"]),
     crs="EPSG:4326",
 )
