@@ -90,11 +90,11 @@ streamlit run app/app.py
 
    | Model | R² (blok CV) | RMSE (TL/m²) | MAE (TL/m²) |
    |---|---|---|---|
-   | **Random Forest** | **0,662** | **2506** | 1247 |
-   | XGBoost | 0,655 | 2530 | 1209 |
-   | LightGBM | 0,644 | 2570 | 1326 |
+   | **Random Forest** | **0,673** | **2464** | 1220 |
+   | XGBoost | 0,666 | 2490 | 1185 |
+   | LightGBM | 0,630 | 2621 | 1266 |
 
-   SHAP'e göre en etkili öznitelikler: gece ışığı (viirs), imar grubu (tarla/konut), parsel alanı, merkeze uzaklık, okula ve hastaneye uzaklık.
+   SHAP'e göre en etkili öznitelikler: gece ışığı (viirs), imar grubu (tarla/konut), parsel alanı, parka uzaklık, merkeze ve hastaneye uzaklık.
 5. **Değer yüzeyi:** En iyi model (Random Forest) ile 100 m ızgarada TL/m² ve fiyat endeksi (referans parsel = 100) haritaları.
 6. **Karar destek uygulaması:** Harita, makul fiyat kontrolü (±%15), arama/filtreleme, senaryo analizi.
 

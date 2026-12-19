@@ -100,7 +100,7 @@ Not: `viirs` ile `yapi_payi` arasındaki korelasyon 0,88'dir.
 | `outputs/cv_bloklari.png`, `gercek_tahmin.png` | CV blokları ve gerçek–tahmin grafiği |
 | `models/best_model.joblib`, `model_metadata.json` | En iyi model (Random Forest) ve metadata |
 | `data/processed/grid_predictions.parquet` | 100 m ızgara tahminleri (latitude, longitude, tahmin_tl_m2, price_index) |
-| `outputs/arazi_degeri_tl_m2_100m.tif`, `fiyat_endeksi_100m.tif` | Değer yüzeyi rasterları; endeks = tahmin / 1309,1 TL/m² × 100 (500 m² müstakil konut referans parselin medyanı) |
+| `outputs/arazi_degeri_tl_m2_100m.tif`, `fiyat_endeksi_100m.tif` | Değer yüzeyi rasterları; endeks = tahmin / 1355,9 TL/m² × 100 (500 m² müstakil konut referans parselin medyanı) |
 
 ## 7. Shapefile sütun adı kısaltmaları
 
