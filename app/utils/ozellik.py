@@ -30,7 +30,11 @@ MERKEZ_LONLAT = (32.4925, 37.8728)  # Alaaddin Tepesi, 02_osm.py ile aynı
 
 GEE_SAYISAL = ["ndvi", "ndbi", "mndwi", "viirs", "yukseklik", "egim", "yapi_payi", "tarim_payi", "yapi_degisim"]
 GEE_KATEGORIK = ["arazi_ortusu"]
-OSM_KATMANLAR = ["dist_ana_yol", "dist_okul", "dist_hastane", "dist_sanayi", "dist_demiryolu", "dist_su"]
+# OSM katmanları osm_katmanlar.gpkg'deki katman adlarından okunur (02_osm.py ne üretirse o).
+# Yeni bir uzaklık katmanı (ör. dist_park, dist_durak) eklendiğinde bu dosyada değişiklik gerekmez.
+import pyogrio  # noqa: E402
+
+OSM_KATMANLAR = sorted(ad for ad, _ in pyogrio.list_layers(OSM_GPKG) if ad.startswith("dist_"))
 _TR = Transformer.from_crs(4326, CRS, always_xy=True)
 
 
