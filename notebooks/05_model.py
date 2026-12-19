@@ -53,7 +53,8 @@ BLOK_M = 5000
 HARIC = []
 
 ILAN = ["m2", "kaks", "gabari"]
-OSM = ["dist_ana_yol", "dist_okul", "dist_hastane", "dist_sanayi", "dist_demiryolu", "dist_su", "dist_merkez"]
+# OSM uzaklıkları osm_features.csv'deki tüm dist_* sütunlarıdır (02_osm.py ne üretirse o).
+OSM = [c for c in pd.read_csv(ROOT / "data/processed/osm_features.csv", nrows=0).columns if c.startswith("dist_")]
 GEE = ["ndvi", "ndbi", "mndwi", "viirs", "yukseklik", "egim", "yapi_payi", "tarim_payi", "yapi_degisim"]
 NUM = ILAN + OSM + GEE
 CAT = ["imar_grup", "tapu_durumu", "arazi_ortusu"]
