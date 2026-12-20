@@ -91,6 +91,7 @@ Not: `viirs` ile `yapi_payi` arasındaki korelasyon 0,88'dir.
 | `data/processed/osm_features.csv` | point_id + 9 OSM mesafesi |
 | `data/processed/osm_katmanlar.gpkg` | Mesafe hesabında kullanılan OSM katmanları |
 | `data/processed/gee_features.csv` | point_id + 10 GEE özniteliği |
+| `data/processed/grid_ozellikleri.parquet` | 200 m aralıklı 147.222 hücrenin konum öznitelikleri; uygulamada yeniden eğitimden sonra haritayı güncellemek için (`07_uygulama_izgara.py`) |
 | `data/processed/lisa.gpkg` | point_id, unit_tl_m2, `lisa_kume` (HH, LL, HL, LH, Anlamsız; p < 0,05), `lisa_p` (999 permütasyon) |
 | `outputs/moran_sonuc.txt` | Global Moran's I sonucu |
 | `outputs/lisa_harita.png` | LISA küme haritası |

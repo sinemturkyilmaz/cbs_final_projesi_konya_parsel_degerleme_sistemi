@@ -44,7 +44,7 @@ notebooks/
   06_grid_tahmin.py     100 m ızgarada değer ve fiyat endeksi tahmini
   07_uygulama_izgara.py  Uygulamada yeniden eğitim sonrası harita güncellemesi için ızgara öznitelikleri
 data/processed/         value_points (csv/gpkg/geojson, shp/), osm_features, gee_features, lisa,
-                        regression_dataset, grid_predictions
+                        regression_dataset, grid_predictions, grid_ozellikleri
 data/rasters/           100 m GEE rasterları (EPSG:32636)
 models/                 Eğitilmiş en iyi model ve metadata
 outputs/                Harita ve analiz çıktıları
@@ -56,7 +56,7 @@ data_dictionary.md      Veri sözlüğü
 
 ## Kurulum ve çalıştırma
 
-Python 3.10+ gerekir.
+Python 3.12+ gerekir.
 
 ```bash
 pip install -r requirements.txt
@@ -97,7 +97,7 @@ streamlit run app/app.py
    | LightGBM | 0,630 | 2621 | 1266 |
 
    SHAP'e göre en etkili öznitelikler: gece ışığı (viirs), imar grubu (tarla/konut), parsel alanı, parka uzaklık, merkeze ve hastaneye uzaklık.
-5. **Değer yüzeyi:** En iyi model (Random Forest) ile 100 m ızgarada TL/m² ve fiyat endeksi (referans parsel = 100) haritaları.
+5. **Değer yüzeyi:** En iyi model (Random Forest) ile 100 m ızgarada TL/m² ve fiyat endeksi (çalışma alanı medyanı = 100) haritaları.
 6. **Karar destek uygulaması:** Harita, makul fiyat kontrolü (±%15), arama/filtreleme, senaryo analizi.
 
 ## Lisans
