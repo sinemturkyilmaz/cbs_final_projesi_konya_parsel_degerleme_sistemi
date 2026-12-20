@@ -18,7 +18,7 @@ Bu proje, Konya'daki 300 arsa ilanından elde edilen birim fiyatları (TL/m²) u
 ## Uygulama ve DOI
 
 - **Streamlit uygulaması:** https://cbsfinalprojesikonyaparseldegerlemesistemi-zpawx6ytugneah2od3h.streamlit.app/
-- Zenodo DOI: _(GitHub Release sonrası eklenecek)_
+- Zenodo DOI: [10.5281/zenodo.25449571](https://doi.org/10.5281/zenodo.25449571)
 
 ## Veri
 
