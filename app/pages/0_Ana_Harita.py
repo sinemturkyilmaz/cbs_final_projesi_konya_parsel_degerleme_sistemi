@@ -2,17 +2,16 @@ import folium
 import numpy as np
 import pandas as pd
 import streamlit as st
-from folium.plugins import HeatMap
 from streamlit_folium import st_folium
 
-from utils.data_loader import load_grid, load_listings
+from utils.data_loader import load_listings
+from utils.harita import LEJANT_HTML, aktif_endeks, endeks_katmani_ekle, endeks_rengi
 from utils.layout import render_header
 from utils.predictor import get_model_state, predict_point
 
 df_base = load_listings()
 model_state = get_model_state(df_base)
 df = st.session_state.get("active_df", df_base)
-grid_df = load_grid()
 
 render_header("Etkileşimli Arsa Değerleme ve Arazi Fiyat Endeksi Haritası")
 
@@ -54,14 +53,7 @@ with st.sidebar:
 ref_price = model_state.get("index_ref_price", model_state["median_price"])
 df_map = df.copy()
 df_map["fiyat_endeksi"] = (df_map["unit_tl_m2"] / ref_price) * 100.0
-
-
-def index_color(idx: float) -> str:
-    if idx < 85:
-        return "#2b83ba"
-    if idx <= 115:
-        return "#fdae61"
-    return "#d7191c"
+df_map["tahmin_tl_m2"] = model_state["model"].predict(df_map[model_state["features"]])
 
 
 col_map, col_info = st.columns([2.2, 1])
@@ -72,18 +64,7 @@ with col_map:
     m = folium.Map(location=center, zoom_start=10, tiles=tiles)
 
     if show_index_heat:
-        if grid_df is not None and {"latitude", "longitude", "price_index"}.issubset(
-            grid_df.columns
-        ):
-            g_plot = grid_df[["latitude", "longitude", "price_index"]].dropna()
-            if len(g_plot) > 12000:
-                g_plot = g_plot.sample(12000, random_state=42)
-            heat_data = g_plot.values.tolist()
-        else:
-            heat_data = df_map[
-                ["latitude", "longitude", "fiyat_endeksi"]
-            ].values.tolist()
-        HeatMap(heat_data, radius=14, blur=12, max_zoom=13).add_to(m)
+        endeks_katmani_ekle(m, aktif_endeks(model_state))
 
     if show_points:
         for _, r in df_map.iterrows():
@@ -91,25 +72,27 @@ with col_map:
                 f"<b>İmar Grubu:</b> {r['imar_grup']}<br>"
                 f"<b>Tapu:</b> {r['tapu_durumu']}<br>"
                 f"<b>Alan:</b> {r['m2']:,.0f} m²<br>"
-                f"<b>Birim Fiyat:</b> {r['unit_tl_m2']:,.0f} TL/m²<br>"
+                f"<b>İstenen Birim Fiyat:</b> {r['unit_tl_m2']:,.0f} TL/m²<br>"
+                f"<b>Tahmini Birim Değer:</b> {r['tahmin_tl_m2']:,.0f} TL/m²<br>"
                 f"<b>Fiyat Endeksi:</b> {r['fiyat_endeksi']:.1f}"
             )
             folium.CircleMarker(
                 location=[r["latitude"], r["longitude"]],
                 radius=5,
-                color=index_color(r["fiyat_endeksi"]),
+                color="#333333",
+                weight=1,
                 fill=True,
-                fill_opacity=0.85,
+                fill_color=endeks_rengi(r["fiyat_endeksi"]),
+                fill_opacity=0.95,
                 popup=folium.Popup(popup_html, max_width=240),
             ).add_to(m)
 
     map_out = st_folium(m, width=None, height=560)
 
     st.markdown(
-        "**Arazi Fiyat Endeksi Göstergesi (Medyan = 100):** "
-        "<span style='color:#2b83ba'>●</span> < 85 (Medyan Altı) &nbsp;&nbsp; "
-        "<span style='color:#fdae61'>●</span> 85 – 115 (Medyan Civarı) &nbsp;&nbsp; "
-        "<span style='color:#d7191c'>●</span> > 115 (Yüksek Değer)",
+        LEJANT_HTML
+        + "<br><small>Harita: 500 m² konut imarlı, müstakil tapulu parsel için tahmin "
+        f"({model_state['version']}). Noktalar: ilanların istenen fiyatı.</small>",
         unsafe_allow_html=True,
     )
 
@@ -139,14 +122,12 @@ with col_info:
         dists = np.hypot(df_map["latitude"] - lat, df_map["longitude"] - lon)
         nearest = df_map.loc[dists.idxmin()]
         st.markdown("**En Yakın İlan Özeti**")
-        st.write(
-            {
-                "İmar Grubu": nearest["imar_grup"],
-                "Tapu Durumu": nearest["tapu_durumu"],
-                "Alan (m²)": f"{nearest['m2']:,.0f}",
-                "Birim Fiyat (TL/m²)": f"{nearest['unit_tl_m2']:,.0f}",
-                "Fiyat Endeksi": f"{nearest['fiyat_endeksi']:.1f}",
-            }
+        st.markdown(
+            f"- İmar grubu: {nearest['imar_grup']}\n"
+            f"- Tapu durumu: {nearest['tapu_durumu']}\n"
+            f"- Alan: {nearest['m2']:,.0f} m²\n"
+            f"- İstenen birim fiyat: {nearest['unit_tl_m2']:,.0f} TL/m²\n"
+            f"- Fiyat endeksi: {nearest['fiyat_endeksi']:.1f}"
         )
     else:
         st.info("Değer tahmini görmek için haritada herhangi bir konuma tıklayın.")
