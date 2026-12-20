@@ -27,7 +27,7 @@ X_all = pd.DataFrame(
 )
 df["tahmin_tl_m2"] = model_state["model"].predict(X_all).clip(min=1.0)
 df["tahmin_toplam_tl"] = df["tahmin_tl_m2"] * df["m2"]
-df["fiyat_endeksi"] = (df["tahmin_tl_m2"] / model_state["median_price"]) * 100.0
+df["fiyat_endeksi"] = (df["tahmin_tl_m2"] / model_state["index_ref_price"]) * 100.0
 
 results = [
     classify_fair_price(ask, pred, tolerance=0.15)

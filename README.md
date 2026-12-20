@@ -42,6 +42,7 @@ notebooks/
   05_birlestir.py       Tüm öznitelikleri tek veri setinde birleştirir (regression_dataset.csv)
   05_model.py           RF / XGBoost / LightGBM, hiperparametre arama, mekânsal blok CV, SHAP
   06_grid_tahmin.py     100 m ızgarada değer ve fiyat endeksi tahmini
+  07_uygulama_izgara.py  Uygulamada yeniden eğitim sonrası harita güncellemesi için ızgara öznitelikleri
 data/processed/         value_points (csv/gpkg/geojson, shp/), osm_features, gee_features, lisa,
                         regression_dataset, grid_predictions
 data/rasters/           100 m GEE rasterları (EPSG:32636)
@@ -70,6 +71,7 @@ python notebooks/03_moran_lisa.py
 python notebooks/05_birlestir.py
 python notebooks/05_model.py
 python notebooks/06_grid_tahmin.py
+python notebooks/07_uygulama_izgara.py
 ```
 
 `04_gee_features.js`, Google Earth Engine Code Editor'da çalıştırılır.
